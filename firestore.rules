@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Apply via: Firebase Console > Firestore Database > Rules
+// (or `firebase deploy --only firestore:rules` if you set up the Firebase CLI)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Anyone signed in (including anonymous auth) can read the directory
+    // and submit/verify. Writes are limited to fields relevant to each
+    // action, matching the "crowdsourced, low-friction" product design.
+    match /places/{placeId} {
+      allow read: if true;
+      allow create: if request.auth != null; // seeding on first run
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+           .hasOnly(['verifiedCount', 'verifiedBy', 'status']);
+    }
+
+    match /reports/{reportId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['category', 'lat', 'lng', 'status', 'createdAt']);
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+           .hasOnly(['confirmCount', 'status']);
+    }
+  }
+}
