@@ -5,7 +5,7 @@
 Domain: Accessibility & Inclusion · PS16 — "A City Full of Barriers"
 Built solo by **Harshvardhan Patil**, Indian Institute of Technology Guwahati
 
-[**Live Demo →**](https://rasta-delta.vercel.app/) · [**Demo Video →**](YOUR_VIDEO_URL_HERE) · [Full Project Documentation](./PROJECT_DOCUMENTATION.md) · [Local Setup](#local-development)
+[**Live Demo →**](https://rasta-delta.vercel.app/)  · [Full Project Documentation](./PROJECT_DOCUMENTATION.md) · [Local Setup](#local-development)
 
 ---
 
